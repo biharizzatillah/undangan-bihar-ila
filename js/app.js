@@ -1,0 +1,291 @@
+const $ = (s) => document.querySelector(s);
+const el = (tag, teks, kelas) => {
+  const e = document.createElement(tag);
+  if (teks) e.textContent = teks;
+  if (kelas) e.className = kelas;
+  return e;
+};
+const isi = (s, t) => document.querySelectorAll(s).forEach((e) => (e.textContent = t));
+const simpanLokal = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} };
+const bacaLokal = (k, d) => { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } };
+
+let jedaToast;
+function toast(pesan) {
+  const t = $("#toast");
+  t.textContent = pesan;
+  t.classList.add("tampil");
+  clearTimeout(jedaToast);
+  jedaToast = setTimeout(() => t.classList.remove("tampil"), 2600);
+}
+
+/* ---------- Data dasar ---------- */
+const { pria, wanita } = CONFIG;
+isi("[data-pria]", pria.panggilan);
+isi("[data-wanita]", wanita.panggilan);
+isi("[data-pria-lengkap]", pria.lengkap || pria.panggilan);
+isi("[data-wanita-lengkap]", wanita.lengkap || wanita.panggilan);
+isi("[data-ortu-pria]", pria.ortu);
+isi("[data-ortu-wanita]", wanita.ortu);
+document.querySelectorAll("[data-ayat]").forEach((e) => (e.textContent = e.dataset.ayat));
+
+// Nama tamu dari tautan: index.html?to=Nama+Tamu
+const tamu = (new URLSearchParams(location.search).get("to") || "").trim().slice(0, 60);
+if (tamu) {
+  $("#namaTamu").textContent = tamu;
+  document.querySelectorAll("input[name=nama]").forEach((i) => (i.value = tamu));
+}
+
+/* ---------- Sampul & nasheed ---------- */
+const audio = $("#audio");
+const tombolMusik = $("#musik");
+audio.src = CONFIG.musik;
+audio.volume = 0.55;
+audio.onplaying = () => { tombolMusik.hidden = false; tombolMusik.classList.add("main"); };
+audio.onpause = () => tombolMusik.classList.remove("main");
+tombolMusik.onclick = () => (audio.paused ? audio.play() : audio.pause());
+
+// Putar otomatis. Bila browser menolak, mulai pada sentuhan pertama di mana pun.
+const pemicu = ["pointerdown", "touchend", "keydown", "click"];
+function mulaiNasheed() {
+  audio.play()
+    .then(() => pemicu.forEach((p) => document.removeEventListener(p, mulaiNasheed, true)))
+    .catch(() => {}); // ditolak browser, atau file nasheed belum ada
+}
+pemicu.forEach((p) => document.addEventListener(p, mulaiNasheed, true));
+mulaiNasheed();
+
+$("#buka").onclick = () => {
+  $("#sampul").classList.add("pergi");
+  $("#isi").inert = false;
+  document.body.classList.remove("terkunci");
+  window.scrollTo(0, 0);
+};
+
+/* ---------- Kisah ---------- */
+let babAktif = 0;
+const nav = $("#babNav");
+["I", "II", "III", "IV", "V"].slice(0, STORY.length).forEach((angka, i) => {
+  const b = el("button", angka);
+  b.setAttribute("aria-label", `Bab ${i + 1}: ${STORY[i].judul}`);
+  b.onclick = () => tampilBab(i, true);
+  nav.append(b);
+});
+
+function tampilBab(i, gulir) {
+  babAktif = i;
+  const s = STORY[i];
+  const art = $("#bab");
+  const badan = el("div", "", "isi");
+  s.isi.forEach((p) => {
+    if (p === "__DOA__") {
+      if (CONFIG.doaUmrah) badan.append(el("p", `“${CONFIG.doaUmrah}”`, "ucap"));
+      return;
+    }
+    badan.append(el("p", p, p.startsWith("“") ? "ucap" : ""));
+  });
+  const dalil = el("div", "", "dalil");
+  const arab = el("p", s.dalil.arab, "arab");
+  arab.lang = "ar";
+  arab.dir = "rtl";
+  dalil.append(arab, el("p", s.dalil.arti, "arti"), el("p", s.dalil.sumber, "sumber"));
+  art.replaceChildren(
+    el("p", s.sub, "sub"), el("h3", s.judul), el("div", "", "pemisah"),
+    badan, el("blockquote", s.kutipan), dalil
+  );
+  art.querySelector(".pemisah").append(el("i"));
+  art.style.animation = "none";
+  void art.offsetWidth;
+  art.style.animation = "";
+  [...nav.children].forEach((b, n) => b.setAttribute("aria-current", n === i));
+  $("#sebelum").disabled = i === 0;
+  $("#lanjut").textContent = i === STORY.length - 1 ? "Lihat Acara" : "Lanjut";
+  if (gulir) art.scrollIntoView({ behavior: "smooth" });
+}
+$("#bukaKisah").onclick = () => {
+  $("#ajakKisah").hidden = true;
+  $("#cerita").hidden = false;
+  tampilBab(0, true);
+};
+$("#sebelum").onclick = () => tampilBab(babAktif - 1, true);
+$("#lanjut").onclick = () =>
+  babAktif < STORY.length - 1 ? tampilBab(babAktif + 1, true) : $("#acara").scrollIntoView({ behavior: "smooth" });
+
+/* ---------- Acara ---------- */
+const waktu = CONFIG.tanggalAcara ? new Date(CONFIG.tanggalAcara) : null;
+$("#tanggal").textContent = waktu
+  ? waktu.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" })
+  : "Tanggal menyusul";
+const { tempat } = CONFIG;
+$("#tempat").textContent = [tempat.nama, tempat.alamat].filter(Boolean).join(" — ") || "Tempat acara menyusul";
+if (tempat.linkMaps) { $("#maps").href = tempat.linkMaps; $("#maps").hidden = false; }
+
+CONFIG.rundown.forEach((r) => {
+  const li = el("li");
+  const ket = el("div");
+  ket.append(el("b", r.judul), el("span", r.ket));
+  li.append(el("time", r.jam || "--.--"), ket);
+  $("#rundown").append(li);
+});
+
+if (waktu) {
+  const kotak = $("#hitung");
+  const hitung = () => {
+    const sisa = Math.max(0, waktu - Date.now()) / 1000;
+    kotak.replaceChildren(...[
+      [sisa / 86400, "Hari"], [(sisa / 3600) % 24, "Jam"], [(sisa / 60) % 60, "Menit"], [sisa % 60, "Detik"]
+    ].map(([n, label]) => { const d = el("div"); d.append(el("b", String(Math.floor(n))), label); return d; }));
+  };
+  kotak.hidden = false;
+  hitung();
+  setInterval(hitung, 1000);
+
+  const format = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
+  const q = new URLSearchParams({
+    action: "TEMPLATE",
+    text: `Pernikahan ${pria.panggilan} & ${wanita.panggilan}`,
+    dates: `${format(waktu)}/${format(new Date(+waktu + 3 * 36e5))}`,
+    location: [tempat.nama, tempat.alamat].filter(Boolean).join(", ")
+  });
+  $("#kalender").href = `https://calendar.google.com/calendar/render?${q}`;
+  $("#kalender").hidden = false;
+}
+$("#ketDoorprize").textContent = CONFIG.doorprize;
+
+/* ---------- Penyimpanan (Google Sheets, atau lokal untuk contoh) ---------- */
+async function panggil(data) {
+  const res = data
+    ? await fetch(CONFIG.apiUrl, { method: "POST", body: JSON.stringify(data) })
+    : await fetch(CONFIG.apiUrl);
+  if (!res.ok) throw new Error(res.status);
+  const hasil = await res.json();
+  if (!hasil.ok) throw new Error(hasil.error);
+  return hasil;
+}
+
+let idTamu = bacaLokal("idTamu", "");
+if (!idTamu) {
+  idTamu = Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+  simpanLokal("idTamu", idTamu);
+}
+
+function pasangForm(sel, jenis, sesudah) {
+  const form = $(sel);
+  form.onsubmit = async (ev) => {
+    ev.preventDefault();
+    const data = Object.fromEntries(new FormData(form));
+    for (const k in data) data[k] = data[k].trim();
+    const status = form.querySelector(".status");
+    const tombol = form.querySelector("button");
+    if (!data.nama || (jenis === "ucapan" && !data.pesan)) {
+      status.textContent = "Mohon isi dengan lengkap.";
+      return;
+    }
+    tombol.disabled = true;
+    status.textContent = "Mengirim…";
+    try {
+      const hasil = CONFIG.apiUrl ? await panggil({ jenis, id: idTamu, ...data }) : {};
+      status.textContent = CONFIG.apiUrl ? "Terkirim. Terima kasih!" : "Mode contoh: hanya tersimpan di perangkat ini.";
+      sesudah(data, hasil, form);
+    } catch {
+      status.textContent = "Gagal mengirim. Periksa koneksi lalu coba lagi.";
+    } finally {
+      tombol.disabled = false;
+    }
+  };
+}
+
+/* ---------- Kehadiran & doorprize ---------- */
+function tampilKupon(k) {
+  $("#nomorKupon").textContent = k ? String(k.nomor).padStart(3, "0") : "– – –";
+  $("#namaKupon").textContent = k ? k.nama : "Isi kehadiran untuk mendapat nomor";
+}
+tampilKupon(bacaLokal("kupon", null));
+
+pasangForm("#formHadir", "hadir", (data, hasil) => {
+  let kupon = null;
+  if (data.status === "Hadir") {
+    const lama = bacaLokal("kupon", null);
+    const nomor = CONFIG.apiUrl ? hasil.kupon : lama?.nomor ?? 1 + Math.floor(Math.random() * 300);
+    kupon = { nomor, nama: data.nama };
+  }
+  // Mode contoh mempertahankan nomor yang sama saat mengisi ulang
+  if (kupon || CONFIG.apiUrl) simpanLokal("kupon", kupon);
+  tampilKupon(kupon);
+});
+
+/* ---------- Hadiah ---------- */
+$("#atasNama").textContent = CONFIG.atasNama;
+CONFIG.rekening.forEach((r) => {
+  const li = el("li");
+  const info = el("div");
+  const logo = el("div", "", "logo");
+  (r.logo || []).forEach(([file, teks, warna]) => {
+    const img = el("img");
+    img.alt = teks;
+    img.onerror = () => {
+      const label = el("span", teks);
+      label.style.background = warna;
+      img.replaceWith(label);
+    };
+    img.src = `assets/bank/${file}`;
+    logo.append(img);
+  });
+  info.append(logo, el("small", r.bank), el("b", r.nomor));
+  const salin = el("button", "Salin", "tombol garis");
+  salin.type = "button";
+  salin.setAttribute("aria-label", `Salin nomor ${r.bank}`);
+  salin.onclick = async () => {
+    try {
+      await navigator.clipboard.writeText(r.nomor);
+      toast(`Nomor ${r.bank} tersalin`);
+    } catch {
+      toast("Tekan lama pada nomor untuk menyalin");
+    }
+    $("#pilihBank").value = r.bank;
+  };
+  li.append(info, salin);
+  $("#rekening").append(li);
+  $("#pilihBank").append(el("option", r.bank));
+});
+
+pasangForm("#formHadiah", "hadiah", (data, hasil, form) => {
+  $("#namaPengirim").textContent = data.nama;
+  $("#konfirmasi").open = false;
+  $("#terimaKasih").hidden = false;
+  form.elements.catatan.value = "";
+  $("#terimaKasih").scrollIntoView({ behavior: "smooth", block: "center" });
+});
+
+/* ---------- Ucapan ---------- */
+let ucapan = CONFIG.apiUrl ? [] : bacaLokal("ucapan", []);
+function gambarUcapan() {
+  $("#jumlahUcapan").textContent = ucapan.length ? `${ucapan.length} ucapan` : "Jadilah yang pertama mengirim doa";
+  $("#daftarUcapan").replaceChildren(...ucapan.map((u) => {
+    const li = el("li");
+    li.append(
+      el("b", u.nama), el("p", u.pesan),
+      el("time", new Date(u.waktu).toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" }))
+    );
+    return li;
+  }));
+}
+async function muatUcapan() {
+  if (CONFIG.apiUrl) {
+    try { ucapan = (await panggil()).ucapan; }
+    catch { $("#jumlahUcapan").textContent = "Ucapan belum bisa dimuat"; return; }
+  }
+  gambarUcapan();
+}
+pasangForm("#formUcapan", "ucapan", (data, hasil, form) => {
+  ucapan.unshift({ nama: data.nama, pesan: data.pesan, waktu: new Date().toISOString() });
+  if (!CONFIG.apiUrl) simpanLokal("ucapan", ucapan);
+  gambarUcapan();
+  form.elements.pesan.value = "";
+});
+
+$("#bukaHadiah").onclick = () => {
+  $("#ajakHadiah").hidden = true;
+  $("#panelHadiah").hidden = false;
+  muatUcapan();
+  $("#hadiah").scrollIntoView({ behavior: "smooth" });
+};

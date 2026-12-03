@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Undangan Pernikahan Bihar &amp; Ila</title>
+  <meta name="description" content="Undangan pernikahan Bihar &amp; Ila">
+  <meta property="og:title" content="Undangan Pernikahan Bihar &amp; Ila">
+  <meta property="og:description" content="Dengan memohon rahmat Allah, kami mengundang Anda.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500&family=Pinyon+Script&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="terkunci">
+
+  <!-- 1. Sapaan awal -->
+  <section id="sampul" aria-label="Sampul undangan">
+    <div class="lengkung">
+      <p class="arab kecil" lang="ar" dir="rtl">بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ</p>
+      <p class="eyebrow">Undangan Pernikahan</p>
+      <h1 class="nama-skrip"><span data-pria></span><em>&amp;</em><span data-wanita></span></h1>
+      <div class="pemisah"><i></i></div>
+      <p class="salam">Assalamu’alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="kepada">Kepada Yth. Bapak/Ibu/Saudara/i</p>
+      <p id="namaTamu" class="tamu">Tamu Undangan</p>
+      <button id="buka" class="tombol">Buka Undangan</button>
+    </div>
+  </section>
+
+  <audio id="audio" loop autoplay preload="auto"></audio>
+  <button id="musik" class="musik" hidden aria-label="Jeda atau putar nasheed"><span></span><span></span><span></span></button>
+
+  <main id="isi" inert>
+    <!-- Pembuka -->
+    <section class="bagian pembuka" id="beranda">
+      <p class="arab" lang="ar" dir="rtl" data-ayat="وَمِنْ ءَايَٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًۭا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةًۭ وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَءَايَٰتٍۢ لِّقَوْمٍۢ يَتَفَكَّرُونَ"></p>
+      <p class="arti">“Dan di antara tanda-tanda kekuasaan-Nya ialah Dia menciptakan untukmu pasangan-pasangan dari jenismu sendiri, supaya kamu cenderung dan merasa tenteram kepadanya, dan dijadikan-Nya di antaramu rasa kasih dan sayang.”</p>
+      <p class="sumber">QS. Ar-Rum: 21</p>
+      <div class="pemisah"><i></i></div>
+      <p class="teks">Dengan memohon rahmat dan rida Allah <em>Subhanahu wa Ta’ala</em>, kami bermaksud mengundang Anda untuk hadir dan mendoakan pernikahan kami.</p>
+      <div class="mempelai">
+        <div><h2 data-pria-lengkap></h2><p data-ortu-pria></p></div>
+        <span class="dan">&amp;</span>
+        <div><h2 data-wanita-lengkap></h2><p data-ortu-wanita></p></div>
+      </div>
+    </section>
+
+    <!-- 2. Kisah -->
+    <section class="bagian gelap" id="kisah">
+      <div id="ajakKisah">
+        <p class="eyebrow">Our Story</p>
+        <h2 class="judul">Ingin tahu perjalanan<br>pertemuan kami?</h2>
+        <p class="teks">Sebuah kisah tentang dua insan, tentang melepaskan, menanti, dan dipertemukan kembali.</p>
+        <button id="bukaKisah" class="tombol">Ya, ceritakan</button>
+      </div>
+      <div id="cerita" hidden>
+        <p class="eyebrow">Our Story</p>
+        <nav id="babNav" class="bab-nav" aria-label="Pilih bab"></nav>
+        <article id="bab" class="bab" tabindex="-1"></article>
+        <div class="bab-aksi">
+          <button id="sebelum" class="tombol garis">Sebelumnya</button>
+          <button id="lanjut" class="tombol">Lanjut</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Rundown + pengingat -->
+    <section class="bagian" id="acara">
+      <p class="eyebrow">Hari Bahagia</p>
+      <h2 class="judul">Rundown Acara</h2>
+      <p id="tanggal" class="tanggal"></p>
+      <p id="tempat" class="teks"></p>
+      <a id="maps" class="tombol garis" target="_blank" rel="noopener" hidden>Buka Peta</a>
+      <ol id="rundown" class="rundown"></ol>
+      <div class="pengingat">
+        <p class="eyebrow">Pengingat</p>
+        <h3>Pernikahan kami hanya sebentar</h3>
+        <p>Waktu kebersamaan kita di hari itu singkat. Kami berharap Anda dapat hadir tepat waktu, agar sempat menyaksikan akad, berbagi doa, dan mengikuti pengundian doorprize.</p>
+        <div id="hitung" class="hitung" hidden></div>
+        <a id="kalender" class="tombol garis" target="_blank" rel="noopener" hidden>Simpan ke Kalender</a>
+      </div>
+    </section>
+
+    <!-- 4. Kehadiran + doorprize -->
+    <section class="bagian krem" id="hadir">
+      <p class="eyebrow">Konfirmasi</p>
+      <h2 class="judul">Isi Kehadiran</h2>
+      <form id="formHadir" class="kartu">
+        <label>Nama<input name="nama" required maxlength="60" autocomplete="name"></label>
+        <fieldset>
+          <legend>Apakah Anda akan hadir?</legend>
+          <label class="pilih"><input type="radio" name="status" value="Hadir" required><span>Insyaallah hadir</span></label>
+          <label class="pilih"><input type="radio" name="status" value="Tidak hadir"><span>Belum bisa hadir</span></label>
+        </fieldset>
+        <label>Jumlah orang<select name="jumlah"><option>1</option><option>2</option><option>3</option><option>4</option></select></label>
+        <button class="tombol">Kirim Konfirmasi</button>
+        <p class="status" role="status"></p>
+      </form>
+
+      <div class="doorprize">
+        <p class="eyebrow">Doorprize</p>
+        <h3>Ada kejutan untuk tamu</h3>
+        <p id="ketDoorprize"></p>
+        <div id="kupon" class="kupon">
+          <small>Nomor kupon Anda</small>
+          <strong id="nomorKupon">– – –</strong>
+          <small id="namaKupon">Isi kehadiran untuk mendapat nomor</small>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Hadiah + ucapan -->
+    <section class="bagian gelap" id="hadiah">
+      <div id="ajakHadiah">
+        <p class="eyebrow">Tanda Kasih</p>
+        <h2 class="judul">Ingin mengirim hadiah<br>&amp; ucapan buat kami?</h2>
+        <p class="teks">Doa Anda adalah hadiah terindah. Namun jika ingin berbagi tanda kasih, pintunya kami sediakan di sini.</p>
+        <button id="bukaHadiah" class="tombol">Ya, saya ingin</button>
+      </div>
+
+      <div id="panelHadiah" hidden>
+        <p class="eyebrow">Tanda Kasih</p>
+        <h2 class="judul">Rekening</h2>
+        <p class="teks">Atas nama <strong id="atasNama"></strong></p>
+        <ul id="rekening" class="rekening"></ul>
+
+        <details id="konfirmasi" class="kartu">
+          <summary>Sudah mengirim hadiah? Kabari kami</summary>
+          <form id="formHadiah">
+            <label>Nama pengirim<input name="nama" required maxlength="60" autocomplete="name"></label>
+            <label>Dikirim melalui<select name="bank" id="pilihBank"></select></label>
+            <label>Catatan (opsional)<input name="catatan" maxlength="140"></label>
+            <button class="tombol">Konfirmasi Hadiah</button>
+            <p class="status" role="status"></p>
+          </form>
+        </details>
+        <div id="terimaKasih" class="terima" hidden>
+          <p class="arab" lang="ar" dir="rtl">جَزَاكُمُ اللّٰهُ خَيْرًا</p>
+          <h3>Terima kasih, <span id="namaPengirim"></span></h3>
+          <p>Semoga Allah membalas kebaikan Anda dengan yang lebih baik dan melapangkan rezeki Anda.</p>
+        </div>
+
+        <h2 class="judul kecil-judul">Ucapan &amp; Doa</h2>
+        <form id="formUcapan" class="kartu">
+          <label>Nama<input name="nama" required maxlength="60" autocomplete="name"></label>
+          <label>Ucapan<textarea name="pesan" required maxlength="400" rows="4" placeholder="Barakallahu lakuma…"></textarea></label>
+          <button class="tombol">Kirim Ucapan</button>
+          <p class="status" role="status"></p>
+        </form>
+        <p id="jumlahUcapan" class="eyebrow"></p>
+        <ul id="daftarUcapan" class="ucapan" aria-live="polite"></ul>
+      </div>
+    </section>
+
+    <footer class="bagian penutup">
+      <p class="arab" lang="ar" dir="rtl">بَارَكَ اللّٰهُ لَكَ وَبَارَكَ عَلَيْكَ وَجَمَعَ بَيْنَكُمَا فِيْ خَيْرٍ</p>
+      <p class="arti">“Semoga Allah memberkahimu, melimpahkan keberkahan atasmu, dan mengumpulkan kalian berdua dalam kebaikan.”</p>
+      <p class="sumber">HR. Abu Dawud &amp; Tirmidzi</p>
+      <p class="teks">Merupakan kehormatan dan kebahagiaan bagi kami apabila Anda berkenan hadir dan mendoakan.<br>Wassalamu’alaikum Warahmatullahi Wabarakatuh</p>
+      <p class="nama-skrip sedang"><span data-pria></span><em>&amp;</em><span data-wanita></span></p>
+    </footer>
+
+    <nav class="menu" aria-label="Navigasi">
+      <a href="#beranda">Beranda</a><a href="#kisah">Kisah</a><a href="#acara">Acara</a><a href="#hadir">Hadir</a><a href="#hadiah">Hadiah</a>
+    </nav>
+  </main>
+
+  <p id="toast" class="toast" role="status"></p>
+
+  <script src="js/config.js"></script>
+  <script src="js/story.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
