@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Dashboard Undangan</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+  <header><p class="eyebrow">Bihar &amp; Ila</p><h1>Dashboard Undangan</h1></header>
+
+  <form id="masuk" class="kartu">
+    <label>Kata sandi admin<input type="password" name="kunci" required autocomplete="current-password"></label>
+    <button class="tombol">Masuk</button>
+    <p class="status" role="status"></p>
+  </form>
+
+  <main id="dasbor" hidden>
+    <div id="angka" class="angka"></div>
+    <nav id="tab" class="tab">
+      <button data-tab="tamu">Tamu</button><button data-tab="kehadiran">Kehadiran</button><button data-tab="ucapan">Ucapan</button><button data-tab="hadiah">Hadiah</button>
+    </nav>
+
+    <section data-isi="tamu">
+      <form id="tambah" class="kartu">
+        <label>Nama tamu (satu nama per baris)<textarea name="daftar" rows="4" required placeholder="Ustadz Ahmad&#10;Keluarga Bapak Hasan"></textarea></label>
+        <label>Keterangan (opsional)<input name="ket" maxlength="60" placeholder="Keluarga, teman kuliah, …"></label>
+        <button class="tombol">Tambah Tamu</button>
+      </form>
+      <input id="cari" class="cari" type="search" placeholder="Cari nama tamu" aria-label="Cari nama tamu">
+      <ul id="daftar-tamu" class="daftar"></ul>
+    </section>
+    <section data-isi="kehadiran" hidden><ul id="daftar-kehadiran" class="daftar"></ul></section>
+    <section data-isi="ucapan" hidden><ul id="daftar-ucapan" class="daftar"></ul></section>
+    <section data-isi="hadiah" hidden><ul id="daftar-hadiah" class="daftar"></ul></section>
+
+    <p id="pesan" class="status" role="status"></p>
+    <div class="aksi"><button id="muat" class="tombol">Muat Ulang</button><button id="keluar" class="tombol garis">Keluar</button></div>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>

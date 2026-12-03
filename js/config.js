@@ -27,6 +27,9 @@ const CONFIG = {
   // Letakkan file nasheed di folder assets dengan nama ini.
   musik: "assets/nasheed.mp3",
 
+  // Alamat undangan online, dipakai dashboard untuk membuat link tamu
+  alamat: "https://biharizzatillah.github.io/undangan-bihar-ila/",
+
   // URL Web App Google Apps Script (lihat README). Kosong = mode contoh.
   apiUrl: "https://script.google.com/macros/s/AKfycbyhGfEXPuOF--liwCGPwdtWsPTkbgaSquOYjiYYToTp5l2tGt_MqAr_F851G4mZT_w56g/exec",
 

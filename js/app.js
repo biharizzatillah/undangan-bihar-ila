@@ -55,10 +55,11 @@ pemicu.forEach((p) => document.addEventListener(p, mulaiNasheed, true));
 mulaiNasheed();
 
 $("#buka").onclick = () => {
-  $("#sampul").classList.add("pergi");
-  $("#isi").inert = false;
-  document.body.classList.remove("terkunci");
-  window.scrollTo(0, 0);
+  mainkanPembuka(() => {
+    $("#isi").inert = false;
+    document.body.classList.remove("terkunci");
+    window.scrollTo({ top: 0, behavior: "instant" });
+  });
 };
 
 /* ---------- Kisah ---------- */
@@ -150,6 +151,9 @@ if (waktu) {
   $("#kalender").hidden = false;
 }
 $("#ketDoorprize").textContent = CONFIG.doorprize;
+
+if (waktu) $("#babakTanggal").textContent = $("#tanggal").textContent;
+if (tempat.nama) $("#babakTempat").textContent = tempat.nama;
 
 /* ---------- Penyimpanan (Google Sheets, atau lokal untuk contoh) ---------- */
 async function panggil(data) {

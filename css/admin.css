@@ -1,0 +1,21 @@
+body{background:var(--krem);padding:0 16px 48px;min-height:100vh}
+header{text-align:center;padding:36px 0 8px}
+header h1{font-family:var(--serif);font-weight:600;font-size:2rem;color:var(--biru)}
+header .eyebrow{color:#8c7038}
+main{max-width:640px;margin:0 auto}
+.angka{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:20px 0}
+.angka div{background:var(--biru);color:var(--gading);border-radius:14px;padding:14px;text-align:center;font-size:.78rem}
+.angka b{display:block;font-family:var(--serif);font-size:2.2rem;line-height:1.2;color:var(--emas-muda)}
+.tab{display:flex;gap:6px;overflow-x:auto}
+.tab button{flex:1;cursor:pointer;border:1px solid var(--emas);background:none;border-radius:999px;padding:9px 10px;font-size:.84rem}
+.tab button[aria-current="true"]{background:var(--biru);color:var(--gading)}
+.cari{width:100%;padding:11px 14px;border:1px solid #ddd2b8;border-radius:10px;margin-bottom:12px;background:#fff}
+.daftar{list-style:none;display:grid;gap:10px;margin-top:14px}
+.daftar li{background:#fffdf8;border-radius:14px;padding:14px 16px;overflow-wrap:anywhere}
+.daftar b{font-family:var(--serif);font-size:1.2rem;color:var(--biru);display:block}
+.daftar small{display:block;color:var(--redup);font-size:.8rem}
+.daftar a.link{display:block;font-size:.76rem;color:#8c7038;margin-top:4px}
+.baris{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.baris .tombol{padding:7px 14px;font-size:.66rem;color:var(--biru)}
+.aksi{display:flex;gap:10px;justify-content:center;margin-top:24px}
+#pesan{margin-top:12px}
