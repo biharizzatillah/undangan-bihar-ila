@@ -1,10 +1,10 @@
 /* Bintang di langit sampul */
 (() => {
   const langit = document.getElementById("langit");
-  for (let i = 0; i < 90; i++) {
+  for (let i = 0; i < 60; i++) {
     const b = document.createElement("i");
     const u = Math.random() < 0.12 ? 2.4 : 1.3;
-    b.className = "bintang";
+    b.className = i % 3 ? "bintang diam" : "bintang";
     b.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 62}%;width:${u}px;height:${u}px;--d:${1.2 + Math.random() * 2.5}s;--t:-${Math.random() * 3}s`;
     langit.append(b);
   }
@@ -38,7 +38,7 @@ function mainkanPembuka(selesai) {
   nanti(900, () => kilat.classList.add("nyala"));
   nanti(1600, () => {
     sampul.classList.add("pergi");
-    babak.hidden = false;
+    babak.classList.remove("siaga");
     document.getElementById("lewati").onclick = akhiri;
   });
   nanti(1900, () => kilat.classList.remove("nyala"));

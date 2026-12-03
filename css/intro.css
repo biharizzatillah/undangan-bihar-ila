@@ -17,14 +17,18 @@
 .sampul-teks .tamu{font-size:1.45rem;margin:0 0 14px}
 .muncul{animation:muncul 1.3s cubic-bezier(.2,.7,.2,1) var(--t) both}
 .panggung{flex:1 0 250px;position:relative;margin-top:6px}
-.adegan{position:absolute;inset:0;width:100%;height:100%;transform-origin:50% 84%;animation:kamera 6s cubic-bezier(.2,.6,.2,1) both;transition:transform 1.5s cubic-bezier(.6,0,.8,.4)}
-.sorot{animation:sapu 11s ease-in-out infinite}
-.jalan-pria{animation:datangKiri 3.8s cubic-bezier(.25,.6,.3,1) .6s both}
-.jalan-wanita{animation:datangKanan 3.8s cubic-bezier(.25,.6,.3,1) .6s both}
-.napas{animation:napas 3.6s ease-in-out 4.4s infinite alternate}
-.napas.lambat{animation-delay:5s}
+.adegan{position:absolute;inset:0;transform-origin:50% 84%;animation:kamera 5s cubic-bezier(.2,.6,.2,1) both;transition:transform 1.5s cubic-bezier(.6,0,.8,.4);will-change:transform}
+.lapis{position:absolute;inset:0}
+.lapis>svg{width:100%;height:100%;display:block;overflow:visible}
+.adegan>.lapis>svg{overflow:hidden}
+.sorot{position:absolute;left:50%;bottom:-8%;width:min(130%,620px);aspect-ratio:1;margin-left:calc(min(130%,620px) / -2);border-radius:50%;pointer-events:none;
+  background:radial-gradient(closest-side,rgba(255,246,223,.42),rgba(255,246,223,.16) 60%,transparent);animation:sapu 11s ease-in-out infinite;will-change:transform}
+.jalan-pria{animation:datangKiri 3.4s cubic-bezier(.25,.6,.3,1) .5s both;will-change:transform,opacity}
+.jalan-wanita{animation:datangKanan 3.4s cubic-bezier(.25,.6,.3,1) .5s both;will-change:transform,opacity}
+.napas{animation:napas 3.6s ease-in-out 4s infinite alternate;will-change:transform}
+.napas.lambat{animation-delay:4.6s}
 #sampul.masuk .adegan{animation:none;transform:scale(4.2)}
-#sampul.masuk .sampul-teks{opacity:0;transform:translateY(-30px);transition:.6s}
+#sampul.masuk .sampul-teks{opacity:0;transform:translateY(-30px);transition:opacity .6s,transform .6s}
 #sampul.pergi{opacity:0;visibility:hidden}
 
 #kilat{position:fixed;inset:0;z-index:55;background:#fffaf0;opacity:0;pointer-events:none;transition:opacity .6s}
@@ -34,23 +38,26 @@
 #babak{position:fixed;inset:0;z-index:49;overflow:hidden;color:#1d2444;transition:opacity 1s;
   background:radial-gradient(90% 55% at 50% 42%,transparent 55%,rgba(60,42,26,.45)),
     url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .3 0 0 0 0 .16 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E"),#c9ad8a}
+#babak.siaga{visibility:hidden}
 #babak.pudar{opacity:0}
 .slide{position:absolute;left:0;right:0;top:11%;text-align:center;padding:0 20px;opacity:0;transform:translateX(70%);transition:transform 1.1s cubic-bezier(.2,.7,.2,1),opacity .8s}
 .slide.aktif{opacity:1;transform:none}
 .slide.lalu{opacity:0;transform:translateX(-70%)}
 .slide .skrip{font-family:var(--skrip);font-size:clamp(3rem,14vw,4.6rem);line-height:1.15}
 .slide .kapital{font-family:var(--serif);font-size:.95rem;letter-spacing:.24em;text-transform:uppercase;margin-top:8px}
-.dinding-adegan{position:absolute;left:0;bottom:0;width:100%;height:56%;overflow:visible;animation:naik 1.6s ease both}
-.bayang-besar{transform-origin:400px 405px;animation:ayun 5s ease-in-out infinite alternate}
+.dinding-adegan{position:absolute;left:0;bottom:0;width:100%;height:56%}
+#babak:not(.siaga) .dinding-adegan{animation:naik 1.4s ease both}
+.bayang-besar{transform-origin:50% 94%;animation:ayun 5s ease-in-out infinite alternate;will-change:transform}
 #lewati{position:absolute;right:16px;bottom:max(16px,env(safe-area-inset-bottom));padding:7px 18px;font-size:.66rem;background:rgba(255,250,240,.6)}
 
-@keyframes muncul{from{opacity:0;transform:translateY(18px);filter:blur(7px)}to{opacity:1;transform:none;filter:blur(0)}}
+.bintang.diam{animation:none;opacity:.55}
+@keyframes muncul{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes kelip{from{opacity:.15}to{opacity:.95}}
 @keyframes terbit{from{opacity:0;transform:translateY(110px) scale(.8)}to{opacity:1;transform:none}}
 @keyframes jatuh{0%{opacity:0;translate:0 0}3%{opacity:.9}14%{opacity:0;translate:-340px 150px}100%{opacity:0;translate:-340px 150px}}
 @keyframes kamera{from{opacity:0;transform:translateY(60px) scale(1.3)}25%{opacity:1}to{opacity:1;transform:none}}
-@keyframes sapu{0%,100%{transform:translateX(-90px)}50%{transform:translateX(90px)}}
-@keyframes datangKiri{from{opacity:0;transform:translateX(-120px)}30%{opacity:1}to{opacity:1;transform:none}}
-@keyframes datangKanan{from{opacity:0;transform:translateX(120px)}30%{opacity:1}to{opacity:1;transform:none}}
-@keyframes napas{to{transform:translateY(-2.5px)}}
+@keyframes sapu{0%,100%{transform:translateX(-22%)}50%{transform:translateX(22%)}}
+@keyframes datangKiri{from{opacity:0;transform:translateX(-30%)}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes datangKanan{from{opacity:0;transform:translateX(30%)}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes napas{to{transform:translateY(-3px)}}
 @keyframes ayun{from{transform:translateX(-7px) scale(1.04)}to{transform:translateX(7px) scale(1.09)}}
