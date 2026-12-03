@@ -36,24 +36,6 @@ if (tamu) {
 }
 
 /* ---------- Sampul & nasheed ---------- */
-const audio = $("#audio");
-const tombolMusik = $("#musik");
-audio.src = CONFIG.musik;
-audio.volume = 0.55;
-audio.onplaying = () => { tombolMusik.hidden = false; tombolMusik.classList.add("main"); };
-audio.onpause = () => tombolMusik.classList.remove("main");
-tombolMusik.onclick = () => (audio.paused ? audio.play() : audio.pause());
-
-// Putar otomatis. Bila browser menolak, mulai pada sentuhan pertama di mana pun.
-const pemicu = ["pointerdown", "touchend", "keydown", "click"];
-function mulaiNasheed() {
-  audio.play()
-    .then(() => pemicu.forEach((p) => document.removeEventListener(p, mulaiNasheed, true)))
-    .catch(() => {}); // ditolak browser, atau file nasheed belum ada
-}
-pemicu.forEach((p) => document.addEventListener(p, mulaiNasheed, true));
-mulaiNasheed();
-
 $("#buka").onclick = () => {
   mainkanPembuka(() => {
     $("#isi").inert = false;
@@ -102,7 +84,12 @@ function tampilBab(i, gulir) {
   $("#lanjut").textContent = i === STORY.length - 1 ? "Lihat Acara" : "Lanjut";
   if (gulir) art.scrollIntoView({ behavior: "smooth" });
 }
+// Saat kisah dibaca, nasheed bergeser ke instrumen lembut; keluar dari bagian kisah, nasheed kembali
+new IntersectionObserver(([e]) => Musik.baca(e.isIntersecting && !$("#cerita").hidden), { rootMargin: "-45% 0px -45% 0px" })
+  .observe($("#kisah"));
+
 $("#bukaKisah").onclick = () => {
+  Musik.baca(true);
   $("#ajakKisah").hidden = true;
   $("#cerita").hidden = false;
   tampilBab(0, true);

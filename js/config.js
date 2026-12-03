@@ -24,8 +24,9 @@ const CONFIG = {
   // Doa asli yang dipanjatkan saat umrah (bab 2). Selama kosong, tidak ditampilkan.
   doaUmrah: "",
 
-  // Letakkan file nasheed di folder assets dengan nama ini.
+  // Nasheed utama dan instrumen lembut yang diputar saat tamu membaca kisah
   musik: "assets/nasheed.mp3",
+  instrumen: "assets/instrumen.m4a",
 
   // Alamat undangan online, dipakai dashboard untuk membuat link tamu
   alamat: "https://biharizzatillah.github.io/undangan-bihar-ila/",
