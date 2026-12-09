@@ -127,13 +127,14 @@
       <p class="eyebrow">Hari Bahagia</p>
       <h2 class="judul">Rundown Acara</h2>
       <p id="tanggal" class="tanggal"></p>
+      <p id="jamAcara" class="jam-acara"></p>
       <p id="tempat" class="teks"></p>
       <a id="maps" class="tombol garis" target="_blank" rel="noopener" hidden>Buka Peta</a>
       <ol id="rundown" class="rundown"></ol>
       <div class="pengingat">
         <p class="eyebrow">Pengingat</p>
         <h3>Pernikahan kami hanya sebentar</h3>
-        <p>Waktu kebersamaan kita di hari itu singkat. Kami berharap Anda dapat hadir tepat waktu, agar sempat menyaksikan akad, berbagi doa, dan mengikuti pengundian doorprize.</p>
+        <p>Acara hanya berlangsung <strong data-jam></strong>. Pastikan hadir di momen kami, agar sempat menyaksikan akad, berbagi doa, dan ikut bagi-bagi doorprize.</p>
         <div id="hitung" class="hitung" hidden></div>
         <a id="kalender" class="tombol garis" target="_blank" rel="noopener" hidden>Simpan ke Kalender</a>
       </div>
@@ -171,7 +172,7 @@
     <section class="bagian gelap" id="hadiah">
       <div id="ajakHadiah">
         <p class="eyebrow">Tanda Kasih</p>
-        <h2 class="judul">Ingin mengirim hadiah<br>&amp; ucapan buat kami?</h2>
+        <h2 class="judul">Ingin mengirim hadiah<br>buat kami?</h2>
         <p class="teks">Doa Anda adalah hadiah terindah. Namun jika ingin berbagi tanda kasih, pintunya kami sediakan di sini.</p>
         <button id="bukaHadiah" class="tombol">Ya, saya ingin</button>
       </div>
@@ -197,8 +198,13 @@
           <h3>Terima kasih, <span id="namaPengirim"></span></h3>
           <p>Semoga Allah membalas kebaikan Anda dengan yang lebih baik dan melapangkan rezeki Anda.</p>
         </div>
+      </div>
+    </section>
 
-        <h2 class="judul kecil-judul">Ucapan &amp; Doa</h2>
+    <!-- 6. Ucapan: selalu terlihat -->
+    <section class="bagian krem" id="ucapan">
+      <p class="eyebrow">Dari Orang-Orang Tersayang</p>
+      <h2 class="judul">Ucapan &amp; Doa</h2>
         <form id="formUcapan" class="kartu">
           <label>Nama<input name="nama" required maxlength="60" autocomplete="name"></label>
           <label>Ucapan<textarea name="pesan" required maxlength="400" rows="4" placeholder="Barakallahu lakuma…"></textarea></label>
@@ -207,7 +213,6 @@
         </form>
         <p id="jumlahUcapan" class="eyebrow"></p>
         <ul id="daftarUcapan" class="ucapan" aria-live="polite"></ul>
-      </div>
     </section>
 
     <footer class="bagian penutup">
@@ -220,7 +225,7 @@
     </footer>
 
     <nav class="menu" aria-label="Navigasi">
-      <a href="#beranda">Beranda</a><a href="#kisah">Kisah</a><a href="#acara">Acara</a><a href="#hadir">Hadir</a><a href="#hadiah">Hadiah</a>
+      <a href="#beranda">Beranda</a><a href="#kisah">Kisah</a><a href="#acara">Acara</a><a href="#hadir">Hadir</a><a href="#hadiah">Hadiah</a><a href="#ucapan">Ucapan</a>
     </nav>
   </main>
 

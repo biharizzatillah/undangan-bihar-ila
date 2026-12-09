@@ -84,7 +84,7 @@ function tampilBab(i, gulir) {
   $("#lanjut").textContent = i === STORY.length - 1 ? "Lihat Acara" : "Lanjut";
   if (gulir) art.scrollIntoView({ behavior: "smooth" });
 }
-// Saat kisah dibaca, nasheed bergeser ke instrumen lembut; keluar dari bagian kisah, nasheed kembali
+// Saat kisah dibaca, volume nasheed mengecil; keluar dari bagian kisah, volume kembali
 new IntersectionObserver(([e]) => Musik.baca(e.isIntersecting && !$("#cerita").hidden), { rootMargin: "-45% 0px -45% 0px" })
   .observe($("#kisah"));
 
@@ -104,6 +104,9 @@ $("#tanggal").textContent = waktu
   ? waktu.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" })
   : "Tanggal menyusul";
 const { tempat } = CONFIG;
+const pukul = CONFIG.jamAcara ? `pukul ${CONFIG.jamAcara}` : "";
+$("#jamAcara").textContent = pukul.replace("p", "P");
+isi("[data-jam]", pukul);
 $("#tempat").textContent = [tempat.nama, tempat.alamat].filter(Boolean).join(" — ") || "Tempat acara menyusul";
 if (tempat.linkMaps) { $("#maps").href = tempat.linkMaps; $("#maps").hidden = false; }
 
@@ -111,7 +114,7 @@ CONFIG.rundown.forEach((r) => {
   const li = el("li");
   const ket = el("div");
   ket.append(el("b", r.judul), el("span", r.ket));
-  li.append(el("time", r.jam || "--.--"), ket);
+  li.append(el("time", r.jam), ket);
   $("#rundown").append(li);
 });
 
@@ -141,6 +144,7 @@ $("#ketDoorprize").textContent = CONFIG.doorprize;
 
 if (waktu) $("#babakTanggal").textContent = $("#tanggal").textContent;
 if (tempat.nama) $("#babakTempat").textContent = tempat.nama;
+if (pukul) $("#babakTempat").textContent = `${pukul} · ${tempat.nama || "tempat menyusul"}`;
 
 /* ---------- Penyimpanan (Google Sheets, atau lokal untuk contoh) ---------- */
 async function panggil(data) {
@@ -274,9 +278,17 @@ pasangForm("#formUcapan", "ucapan", (data, hasil, form) => {
   form.elements.pesan.value = "";
 });
 
+// Muat ucapan saat halaman dibuka, lalu segarkan saat bagiannya terlihat (paling cepat tiap 30 detik)
+let terakhirMuat = Date.now();
+muatUcapan();
+new IntersectionObserver(([e]) => {
+  if (!e.isIntersecting || Date.now() - terakhirMuat < 30000) return;
+  terakhirMuat = Date.now();
+  muatUcapan();
+}).observe($("#ucapan"));
+
 $("#bukaHadiah").onclick = () => {
   $("#ajakHadiah").hidden = true;
   $("#panelHadiah").hidden = false;
-  muatUcapan();
   $("#hadiah").scrollIntoView({ behavior: "smooth" });
 };
