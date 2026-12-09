@@ -10,7 +10,9 @@ let kunci = "";
 try { kunci = sessionStorage.getItem("kunci") || ""; } catch {}
 let data = null;
 
-const tautan = (nama) => `${CONFIG.alamat}?to=${encodeURIComponent(nama).replace(/%20/g, "+")}`;
+// Link tamu: alamat/bayu.sadewa&istri (titik = spasi, dibaca 404.html). Titik asli ditulis %2E.
+const tautan = (nama) => CONFIG.alamat + nama.trim().split(/\s+/)
+  .map((k) => encodeURIComponent(k).replace(/\./g, "%2E").replace(/%26/g, "&")).join(".");
 
 async function minta(jenis, isi = {}) {
   const res = await fetch(CONFIG.apiUrl, { method: "POST", body: JSON.stringify({ jenis, kunci, ...isi }) });

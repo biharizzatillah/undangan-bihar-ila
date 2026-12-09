@@ -28,8 +28,13 @@ isi("[data-ortu-pria]", pria.ortu);
 isi("[data-ortu-wanita]", wanita.ortu);
 document.querySelectorAll("[data-ayat]").forEach((e) => (e.textContent = e.dataset.ayat));
 
-// Nama tamu dari tautan: index.html?to=Nama+Tamu
-const tamu = (new URLSearchParams(location.search).get("to") || "").trim().slice(0, 60);
+// Nama tamu dari tautan: .../undangan-bihar-ila/bayu.sadewa&istri (lewat 404.html) atau ?to=Nama+Tamu
+function rapikanNama(n) {
+  n = n.replace(/\s*&\s*/g, " & ").replace(/\s+/g, " ").trim().slice(0, 60);
+  // Ditulis huruf kecil semua di link: jadikan huruf besar di awal kata
+  return n === n.toLowerCase() ? n.replace(/(^|\s)(\p{L})/gu, (_, s, h) => s + h.toUpperCase()) : n;
+}
+const tamu = rapikanNama(new URLSearchParams(location.search).get("to") || "");
 if (tamu) {
   $("#namaTamu").textContent = tamu;
   document.querySelectorAll("input[name=nama]").forEach((i) => (i.value = tamu));
@@ -271,6 +276,27 @@ async function muatUcapan() {
   }
   gambarUcapan();
 }
+
+// Gelembung kecil yang bergantian menampilkan siapa saja yang sudah mengirim ucapan.
+// Tidak muncul saat tamu membaca kisah atau sedang melihat daftar ucapan.
+const kabar = $("#kabar");
+let urutKabar = 0;
+const diTengahLayar = (sel) => {
+  const r = $(sel).getBoundingClientRect();
+  return r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4;
+};
+function tampilKabar() {
+  if (!ucapan.length || $("#isi").inert || document.hidden) return;
+  if ((!$("#cerita").hidden && diTengahLayar("#kisah")) || diTengahLayar("#ucapan")) return;
+  const u = ucapan[urutKabar++ % Math.min(ucapan.length, 30)];
+  kabar.querySelector("b").textContent = `${u.nama} mengirim ucapan`;
+  kabar.querySelector("p").textContent = u.pesan;
+  kabar.classList.add("tampil");
+  setTimeout(() => kabar.classList.remove("tampil"), 5000);
+}
+setInterval(tampilKabar, 9000);
+kabar.onclick = () => $("#ucapan").scrollIntoView({ behavior: "smooth" });
+
 pasangForm("#formUcapan", "ucapan", (data, hasil, form) => {
   ucapan.unshift({ nama: data.nama, pesan: data.pesan, waktu: new Date().toISOString() });
   if (!CONFIG.apiUrl) simpanLokal("ucapan", ucapan);

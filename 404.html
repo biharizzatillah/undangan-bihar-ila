@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undangan Pernikahan Bihar & Ila</title>
+<script>
+  // Link tamu: .../undangan-bihar-ila/bayu.sadewa&istri  ->  undangan dengan nama "Bayu Sadewa & Istri".
+  // Titik (atau garis bawah) = spasi. Titik asli dalam nama ditulis %2E (dashboard membuatnya otomatis).
+  (function () {
+    var bagian = location.pathname.split("/");
+    var nama = bagian.pop() || "";
+    if (nama === "404.html") nama = "";
+    var dasar = bagian.join("/") + "/";
+    try { nama = decodeURIComponent(nama.replace(/[._+]/g, " ")); } catch (e) { nama = ""; }
+    nama = nama.replace(/\s+/g, " ").trim();
+    location.replace(dasar + (nama ? "?to=" + encodeURIComponent(nama) : ""));
+  })();
+</script>
+</head>
+<body style="background:#0e1736"></body>
+</html>

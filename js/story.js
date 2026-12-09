@@ -20,8 +20,8 @@ const STORY = [
     }
   },
   {
-    judul: "The Waiting",
-    sub: "Masa Menanti · 2024 – 2025",
+    judul: "Lost",
+    sub: "Tidak Berkomunikasi · 2024 – 2025",
     isi: [
       "Seiring berjalannya waktu, komunikasi kami mulai berkurang. Bihar menjalani berbagai kegiatan dan pelatihan, termasuk SSG di Daarut Tauhiid, yang membuatnya lebih sering berada jauh dari ponsel.",
       "Pernah ada pembicaraan tentang keseriusan dan komitmen. Namun, komunikasi yang tidak lagi konsisten membuat arah hubungan kami semakin tidak jelas. Ada masa ketika ia kembali menghubungi, kemudian menghilang lagi. Sampai akhirnya, kami memilih untuk berhenti berharap pada sesuatu yang belum memiliki kepastian.",

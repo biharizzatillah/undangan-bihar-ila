@@ -8,7 +8,7 @@ const CONFIG = {
   // contoh ortu: "Putri dari Bapak ... & Ibu ..."
 
   // Format: "2027-01-17T08:00:00+07:00"
-  tanggalAcara: "",
+  tanggalAcara: "2026-12-23T08:00:00+07:00", // Akad nikah, Rabu 23 Desember 2026
   jamAcara: "08.00 – 11.00",
   tempat: { nama: "", alamat: "", linkMaps: "" },
 
