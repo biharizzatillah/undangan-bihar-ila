@@ -254,7 +254,7 @@ const diTengahLayar = (sel) => {
   return r.top < innerHeight * 0.6 && r.bottom > innerHeight * 0.4;
 };
 function tampilKabar() {
-  if (!ucapan.length || $("#isi").inert || document.hidden) return;
+  if (!ucapan.length || $("#isi").inert || document.hidden || $("#ajakUcapan").open) return;
   if ((!$("#cerita").hidden && diTengahLayar("#kisah")) || diTengahLayar("#ucapan")) return;
   const u = ucapan[urutKabar++ % Math.min(ucapan.length, 30)];
   kabar.querySelector("b").textContent = `${u.nama} mengirim ucapan`;
@@ -265,7 +265,39 @@ function tampilKabar() {
 setInterval(tampilKabar, 9000);
 kabar.onclick = () => $("#ucapan").scrollIntoView({ behavior: "smooth" });
 
+// Pop-up berisi ucapan yang sudah masuk, sekaligus ajakan menulis: sekali per kunjungan,
+// sekitar 12 detik setelah halaman dibuka. Ditunda saat tamu membaca kisah atau mengisi formulir.
+const ajak = $("#ajakUcapan");
+let detikTerbuka = 0;
+const jedaAjak = setInterval(() => {
+  if ($("#isi").inert || document.hidden || ++detikTerbuka < 12) return;
+  if ((!$("#cerita").hidden && diTengahLayar("#kisah")) || diTengahLayar("#ucapan")) return;
+  if (document.activeElement?.matches("input, textarea, select")) return;
+  clearInterval(jedaAjak);
+  // Belum ada ucapan dan tamu ini sudah pernah mengirim: tidak perlu diajak lagi
+  if (!ucapan.length && bacaLokal("sudahUcap", false)) return;
+  if (ucapan.length) {
+    $("#ajakJudul").textContent = `${ucapan.length} ucapan & doa`;
+    $("#ajakTeks").textContent = "Yuk, ikut titipkan doamu untuk kami.";
+    $("#ajakDaftar").replaceChildren(...ucapan.slice(0, 20).map((u) => {
+      const li = el("li");
+      li.append(el("b", u.nama), el("p", u.pesan));
+      return li;
+    }));
+    $("#ajakDaftar").hidden = false;
+  }
+  kabar.classList.remove("tampil");
+  ajak.showModal();
+}, 1000);
+$("#ajakNanti").onclick = () => ajak.close();
+$("#ajakYa").onclick = () => {
+  ajak.close();
+  $("#ucapan").scrollIntoView({ behavior: "smooth" });
+  $("#formUcapan").elements[tamu ? "pesan" : "nama"].focus({ preventScroll: true });
+};
+
 pasangForm("#formUcapan", "ucapan", (data, hasil, form) => {
+  simpanLokal("sudahUcap", true);
   ucapan.unshift({ nama: data.nama, pesan: data.pesan, waktu: new Date().toISOString() });
   if (!CONFIG.apiUrl) simpanLokal("ucapan", ucapan);
   gambarUcapan();

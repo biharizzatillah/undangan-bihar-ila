@@ -135,6 +135,15 @@ details[open] summary{margin-bottom:18px}
 .kabar.tampil{opacity:1;transform:none;pointer-events:auto;cursor:pointer}
 .kabar b{display:block;font-size:.8rem;color:var(--biru)}
 .kabar p{font-size:.82rem;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.ajak{margin:auto;width:min(360px,calc(100% - 40px));border:1px solid var(--emas);border-radius:22px;padding:30px 22px 22px;text-align:center;background:var(--gading);color:var(--tinta);box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.ajak::backdrop{background:rgba(7,12,34,.6)}
+.ajak[open]{animation:naik .45s ease both}
+.ajak h3{font-family:var(--serif);font-size:1.7rem;color:var(--biru);margin:6px 0}
+.ajak p{font-size:.92rem}
+.ajak .arab{font-size:1.5rem;color:var(--biru)}
+.ajak .tombol{display:block;width:100%;margin-top:12px}
+.ajak .ucapan{margin:12px 0 4px;max-height:40vh;overflow-y:auto;text-align:left}
+.ajak .ucapan li{background:#fff;border:1px solid rgba(197,164,103,.5);padding:12px 14px}
 .toast{position:fixed;z-index:60;left:50%;top:20px;transform:translate(-50%,-200%);background:var(--emas);color:#1c1a10;padding:10px 20px;border-radius:999px;font-size:.85rem;transition:.35s;visibility:hidden;width:max-content;max-width:90vw}
 .toast.tampil{transform:translate(-50%,0);visibility:visible}
 
