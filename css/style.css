@@ -140,4 +140,5 @@ details[open] summary{margin-bottom:18px}
 
 @keyframes naik{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
 @keyframes nada{to{height:18px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* "Kurangi Gerakan" (iPhone: Aksesibilitas > Gerak): animasi tetap ada, tetapi versi lembut tanpa zoom/geser besar (lihat intro.css) */
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto!important}}

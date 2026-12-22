@@ -109,19 +109,8 @@ $("#tanggal").textContent = waktu
   ? waktu.toLocaleDateString("id-ID", { weekday: "long", day: "numeric", month: "long", year: "numeric", timeZone: "Asia/Jakarta" })
   : "Tanggal menyusul";
 const { tempat } = CONFIG;
-const pukul = CONFIG.jamAcara ? `pukul ${CONFIG.jamAcara}` : "";
-$("#jamAcara").textContent = pukul.replace("p", "P");
-isi("[data-jam]", pukul);
-$("#tempat").textContent = [tempat.nama, tempat.alamat].filter(Boolean).join(" — ") || "Tempat acara menyusul";
+$("#tempat").textContent = [tempat.nama, tempat.alamat].filter(Boolean).join(", ") || "Tempat menyusul";
 if (tempat.linkMaps) { $("#maps").href = tempat.linkMaps; $("#maps").hidden = false; }
-
-CONFIG.rundown.forEach((r) => {
-  const li = el("li");
-  const ket = el("div");
-  ket.append(el("b", r.judul), el("span", r.ket));
-  li.append(el("time", r.jam), ket);
-  $("#rundown").append(li);
-});
 
 if (waktu) {
   const kotak = $("#hitung");
@@ -138,18 +127,16 @@ if (waktu) {
   const format = (d) => d.toISOString().replace(/[-:]|\.\d{3}/g, "");
   const q = new URLSearchParams({
     action: "TEMPLATE",
-    text: `Pernikahan ${pria.panggilan} & ${wanita.panggilan}`,
-    dates: `${format(waktu)}/${format(new Date(+waktu + 3 * 36e5))}`,
+    text: `Akad Nikah ${pria.panggilan} & ${wanita.panggilan}`,
+    // acara sehari penuh: jam akad tidak dicantumkan
+    dates: `${format(waktu).slice(0, 8)}/${format(new Date(+waktu + 864e5)).slice(0, 8)}`,
     location: [tempat.nama, tempat.alamat].filter(Boolean).join(", ")
   });
   $("#kalender").href = `https://calendar.google.com/calendar/render?${q}`;
   $("#kalender").hidden = false;
 }
-$("#ketDoorprize").textContent = CONFIG.doorprize;
-
 if (waktu) $("#babakTanggal").textContent = $("#tanggal").textContent;
-if (tempat.nama) $("#babakTempat").textContent = tempat.nama;
-if (pukul) $("#babakTempat").textContent = `${pukul} · ${tempat.nama || "tempat menyusul"}`;
+if (tempat.alamat) $("#babakTempat").textContent = `${tempat.nama} · ${tempat.alamat}`;
 
 /* ---------- Penyimpanan (Google Sheets, atau lokal untuk contoh) ---------- */
 async function panggil(data) {
@@ -193,25 +180,6 @@ function pasangForm(sel, jenis, sesudah) {
     }
   };
 }
-
-/* ---------- Kehadiran & doorprize ---------- */
-function tampilKupon(k) {
-  $("#nomorKupon").textContent = k ? String(k.nomor).padStart(3, "0") : "– – –";
-  $("#namaKupon").textContent = k ? k.nama : "Isi kehadiran untuk mendapat nomor";
-}
-tampilKupon(bacaLokal("kupon", null));
-
-pasangForm("#formHadir", "hadir", (data, hasil) => {
-  let kupon = null;
-  if (data.status === "Hadir") {
-    const lama = bacaLokal("kupon", null);
-    const nomor = CONFIG.apiUrl ? hasil.kupon : lama?.nomor ?? 1 + Math.floor(Math.random() * 300);
-    kupon = { nomor, nama: data.nama };
-  }
-  // Mode contoh mempertahankan nomor yang sama saat mengisi ulang
-  if (kupon || CONFIG.apiUrl) simpanLokal("kupon", kupon);
-  tampilKupon(kupon);
-});
 
 /* ---------- Hadiah ---------- */
 $("#atasNama").textContent = CONFIG.atasNama;

@@ -32,7 +32,6 @@ function mainkanPembuka(selesai) {
   }
 
   document.getElementById("buka").disabled = true;
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return akhiri();
 
   sampul.classList.add("masuk");
   nanti(900, () => kilat.classList.add("nyala"));

@@ -61,3 +61,16 @@
 @keyframes datangKanan{from{opacity:0;transform:translateX(30%)}30%{opacity:1}to{opacity:1;transform:none}}
 @keyframes napas{to{transform:translateY(-3px)}}
 @keyframes ayun{from{transform:translateX(-7px) scale(1.04)}to{transform:translateX(7px) scale(1.09)}}
+
+/* Bila HP memakai "Kurangi Gerakan": pembuka tetap diputar, tetapi hanya memudar (tanpa zoom, geser, atau ayunan) */
+@keyframes pudarMasuk{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  .adegan{animation:pudarMasuk 2s ease both}
+  .jalan-pria,.jalan-wanita{animation:pudarMasuk 2.4s ease .5s both}
+  .bulan{animation:pudarMasuk 2.4s ease both}
+  .sorot,.napas,.bayang-besar,.jatuh{animation:none}
+  #sampul.masuk .adegan{transform:none;opacity:0;transition:opacity 1.2s}
+  #sampul.masuk .sampul-teks{transform:none}
+  .slide,.slide.lalu{transform:none}
+  #babak:not(.siaga) .dinding-adegan{animation:pudarMasuk 1.4s ease both}
+}

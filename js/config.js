@@ -7,20 +7,9 @@ const CONFIG = {
   wanita: { panggilan: "Ila",   lengkap: "Ila Sabila Habibah",         ortu: "" },
   // contoh ortu: "Putri dari Bapak ... & Ibu ..."
 
-  // Format: "2027-01-17T08:00:00+07:00"
-  tanggalAcara: "2026-12-23T08:00:00+07:00", // Akad nikah, Rabu 23 Desember 2026
-  jamAcara: "08.00 – 11.00",
-  tempat: { nama: "", alamat: "", linkMaps: "" },
-
-  rundown: [
-    { jam: "08.00", judul: "Penyambutan Tamu",      ket: "Tamu hadir dan mengisi daftar kehadiran." },
-    { jam: "", judul: "Akad Nikah",            ket: "Prosesi ijab kabul dan doa." },
-    { jam: "", judul: "Walimatul 'Ursy",       ket: "Ramah tamah dan santap hidangan." },
-    { jam: "", judul: "Bagi-bagi Doorprize",   ket: "Siapkan nomor kupon Anda." },
-    { jam: "11.00", judul: "Foto Bersama & Penutup", ket: "Mengabadikan momen bersama." }
-  ],
-
-  doorprize: "Di acara kami ada bagi-bagi doorprize. Isi kehadiran untuk mendapat nomor kupon, lalu simpan atau tangkap layar dan tunjukkan di acara.",
+  // Akad nikah: Kamis, 24 Desember 2026 (jam dipakai hanya untuk hitung mundur)
+  tanggalAcara: "2026-12-24T08:00:00+07:00",
+  tempat: { nama: "Rumah mempelai wanita", alamat: "Ciwidey", linkMaps: "" },
 
   // Doa asli yang dipanjatkan saat umrah (bab 2). Selama kosong, tidak ditampilkan.
   doaUmrah: "",
