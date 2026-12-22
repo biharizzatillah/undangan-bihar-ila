@@ -113,6 +113,9 @@ details[open] summary{margin-bottom:18px}
 .rekening .tombol{padding:8px 16px;font-size:.68rem;flex-shrink:0}
 .terima{max-width:480px;margin:28px auto;padding:28px 20px;border:1px solid var(--emas);border-radius:16px}
 .ucapan{list-style:none;max-width:480px;margin:0 auto;display:grid;gap:12px;max-height:460px;overflow-y:auto;text-align:left}
+/* Daftar di halaman tidak dibatasi tingginya: digulir bersama halaman sampai bawah */
+#daftarUcapan{max-height:none;overflow:visible}
+#ucapan{padding-bottom:120px}
 .ucapan li{background:var(--gading);color:var(--tinta);border-radius:14px;padding:16px 18px}
 .ucapan b{font-family:var(--serif);font-size:1.2rem;color:var(--biru);display:block}
 .ucapan p{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.95rem}
