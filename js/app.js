@@ -312,9 +312,3 @@ new IntersectionObserver(([e]) => {
   terakhirMuat = Date.now();
   muatUcapan();
 }).observe($("#ucapan"));
-
-$("#bukaHadiah").onclick = () => {
-  $("#ajakHadiah").hidden = true;
-  $("#panelHadiah").hidden = false;
-  $("#hadiah").scrollIntoView({ behavior: "smooth" });
-};
